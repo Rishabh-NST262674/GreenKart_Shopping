@@ -1,0 +1,57 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e7]: GREENKART
+      - link "Get Shortlisted by Recruiters - Take QA Skill Assessments on TechSmartHire" [ref=e8] [cursor=pointer]:
+        - /url: https://techsmarthire.com/
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]: "Page size:"
+          - combobox "Page size:" [ref=e18]:
+            - option "5" [selected]
+            - option "10"
+            - option "20"
+        - generic [ref=e19]:
+          - generic [ref=e20]: "Search:"
+          - searchbox "Search:" [active] [ref=e21]: Tomato
+      - list "Pagination" [ref=e23]:
+        - listitem:
+          - button "First" [disabled]
+        - listitem:
+          - button "Previous" [disabled]
+        - listitem [ref=e24]:
+          - button "1 (current)" [ref=e25] [cursor=pointer]:
+            - text: "1"
+            - generic [ref=e26]: (current)
+        - listitem:
+          - button "Next" [disabled]
+        - listitem:
+          - button "Last" [disabled]
+    - 'table "Sorted by name: descending order" [ref=e111]':
+      - alert [ref=e38]: "Sorted by name: descending order"
+      - rowgroup [ref=e39]:
+        - 'row "Veg/fruit name: activate to sort column ascending Price: activate to sort column ascending Discount price: activate to sort column ascending" [ref=e112]':
+          - 'columnheader "Veg/fruit name: activate to sort column ascending" [ref=e113] [cursor=pointer]': Veg/fruit name
+          - 'columnheader "Price: activate to sort column ascending" [ref=e43] [cursor=pointer]': Price
+          - 'columnheader "Discount price: activate to sort column ascending" [ref=e44] [cursor=pointer]': Discount price
+      - rowgroup [ref=e45]:
+        - row "Tomato 37 26" [ref=e107]:
+          - cell "Tomato" [ref=e108]
+          - cell "37" [ref=e109]
+          - cell "26" [ref=e110]
+  - generic [ref=e66]:
+    - generic [ref=e67]: Delivery Date
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - generic [ref=e71]: "0"
+        - spinbutton [ref=e72]: "7"
+        - generic [ref=e73]: /
+        - spinbutton [ref=e74]: "22"
+        - generic [ref=e75]: /
+        - spinbutton [ref=e76]: "2026"
+      - button [ref=e77] [cursor=pointer]:
+        - img [ref=e78]
+      - button [ref=e81] [cursor=pointer]:
+        - img [ref=e82]

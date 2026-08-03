@@ -1,0 +1,23 @@
+{
+  "name": "greenkart_shopping",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "build": "tsc --noEmit",
+    "e2e": "npx playwright test --grep @e2e --project=chromium",
+    "functional-tests": "npx playwright test --grep @functional --project=chromium",
+    "regression-tests": "npx playwright test --grep @regression --project=chromium",
+    "smoke-tests": "npx playwright test --grep @smoke --project=chromium"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.1",
+    "allure-playwright": "^3.10.2",
+    "xlsx": "^0.18.5"
+  }
+}
