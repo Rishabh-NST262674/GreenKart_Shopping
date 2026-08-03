@@ -20,9 +20,19 @@
 
 - Hard coded input test data from all the specs test cases must be handled using GreenKartTestData excel file and its Worksheets
 
-- Create an skill.md as per the GreenKart_Shopping project and it should be generalized and reusable for creating test cases in different projects as well.
+- Create a skill.md file as per the GreenKart_Shopping project and it should be generalized and reusable for creating test cases in different projects as well.
   Make sure that Hybrid + POM + Excel Data-Driven framework is used in the GreenKart_Shopping project.
   Along with that add tree structure of the framework in skills.md file
+
+- Create a claude.md file as per the GreenKart_Shopping project which includes:
+  - Instructions for how the Claude agent should behave in this repository
+  - It explains that Claude is used for:
+    - planning Playwright test coverage
+    - generating or updating test specs
+    - debugging/fixing failing tests
+    - maintaining the project’s hybrid POM + Excel-based structure
+  - It also gives verification guidance, such as adding concise logs for important test steps.
+  - It is meant to make AI-assisted development consistent with the repository’s conventions.
 
 - For GitHub:
 1. Created a New Repository in https://github.com/Rishabh-NST262674/ with name GreenKart_Shopping
