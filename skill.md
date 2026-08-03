@@ -1,23 +1,23 @@
 # Skill: Hybrid + POM + Excel Data-Driven Framework
 
 ## Purpose
-This skill describes a reusable Playwright test automation framework pattern based on:
+This skill describes the reusable Playwright test automation pattern used in the GreenKart_Shopping repository. It combines:
 - Hybrid test style
 - Page Object Model (POM)
 - Excel-driven data sources
 - Reusable action keywords
 
-It is written for the `GreenKart_Shopping` project but is intentionally general so it can be applied to other projects using a similar structure.
+It is written for this project but remains general enough to apply to similar web automation suites.
 
 ## Framework Overview
 
 ### Core principles
 - **Hybrid framework**: combine structured page objects with reusable keyword methods and external data inputs.
-- **POM**: keep UI locators and page behavior in `pageObjects` classes, and keep tests focused on business flows.
-- **Excel Data-Driven**: store test data in Excel sheets, load it via a data provider, then iterate the test suite using that data.
-- **Keyword layer**: centralize common business-level actions in a keyword class so multiple tests can reuse the same flow logic.
+- **POM**: keep UI locators and page behavior in page object classes, and keep tests focused on business flows.
+- **Excel Data-Driven**: store test data in Excel sheets, load it through a data provider, and iterate scenarios from that data.
+- **Keyword layer**: centralize business-level actions in a keyword class so multiple tests can reuse the same flow logic.
 
-## Project structure (example)
+## Current project structure
 
 ```text
 GreenKart_Shopping/
@@ -38,40 +38,47 @@ GreenKart_Shopping/
 │  │  ├─ base.page.ts
 │  │  ├─ cart.page.ts
 │  │  ├─ checkout.page.ts
-│  │  └─ home.page.ts
+│  │  ├─ home.page.ts
+│  │  └─ offers.page.ts
 │  └─ specs/
 │     ├─ e2e-tests/
-│     │  └─ checkout.spec.ts
+│     │  ├─ checkout.spec.ts
+│     │  └─ offers-e2e.spec.ts
 │     ├─ functional-tests/
 │     │  ├─ cart-functional.spec.ts
+│     │  ├─ offers-functional.spec.ts
 │     │  └─ search-and-empty-state.spec.ts
 │     ├─ regression-tests/
 │     │  ├─ checkout-form-validation.spec.ts
-│     │  └─ regression-checkout.spec.ts
-│     └─ smoke-tests/
-│        └─ smoke-checkout.spec.ts
-└─ specs/
-   ├─ GreenKart_Checkout_Test_Plan.md
-   └─ README.md
+│     │  ├─ offers-regression.spec.ts
+│     │  ├─ promo-code-edge-cases.spec.ts
+│     │  ├─ regression-checkout.spec.ts
+│     │  └─ valid-promo-code.spec.ts
+│     ├─ smoke-tests/
+│     │  ├─ offers-smoke.spec.ts
+│     │  ├── smoke-checkout.spec.ts
+│     │  └─ terms-checkbox-smoke.spec.ts
+│     └─ seed.spec.ts
 ```
 
-- `src/pageObjects/` - page object classes for each screen or page
-- `src/fixtures/custom-fixtures.ts` - Playwright fixture extensions that create page object instances
-- `src/helpers/excel-helper.ts` - generic Excel read helper
-- `src/helpers/data-provider.ts` - project-specific data provider wrapping Excel helper calls
-- `src/keywords/action-keywords.ts` - business-level keyword methods
-- `src/specs/` - feature and scenario test files
-- `src/data/GreenKartTestData.xlsx` - Excel workbook containing test datasets
+- src/pageObjects/ - page object classes for each UI area or flow
+- src/fixtures/custom-fixtures.ts - Playwright fixture extensions that create page object instances
+- src/helpers/excel-helper.ts - generic Excel read helper
+- src/helpers/data-provider.ts - project-specific data provider wrapping Excel helper calls
+- src/keywords/action-keywords.ts - reusable business-flow methods
+- src/specs/ - feature and scenario tests organized by suite type
+- src/data/GreenKartTestData.xlsx - Excel workbook containing reusable test datasets
 
 ## How it works in GreenKart_Shopping
 
 ### Custom fixtures
-`src/fixtures/custom-fixtures.ts` extends Playwright test fixtures by creating page object instances and making them available in tests.
+The custom fixture file extends Playwright test fixtures so each test receives page objects directly.
 
-Example:
-- `homePage: HomePage`
-- `cartPage: CartPage`
-- `checkoutPage: CheckoutPage`
+Common fixture values include:
+- homePage
+- cartPage
+- checkoutPage
+- offersPage
 
 This keeps tests clean and avoids manually instantiating page objects in every spec.
 
@@ -82,39 +89,30 @@ Each page object class should encapsulate:
 - UI actions
 - helper methods for page-level validation
 
-Example page objects in this project:
-- `src/pageObjects/home.page.ts`
-- `src/pageObjects/cart.page.ts`
-- `src/pageObjects/checkout.page.ts`
-
 ### Action Keywords
 The keyword layer wraps business flows that span multiple page objects.
 
-Example:
-- `ActionKeywords.searchAndAddProduct(homePage, searchTerm, productName)`
-- `ActionKeywords.proceedFromCartToCheckout(cartPage)`
-- `ActionKeywords.completeCheckout(checkoutPage, country)`
-
-This keeps individual test cases focused on scenario steps instead of low-level UI details.
+Examples:
+- ActionKeywords.searchAndAddProduct(homePage, searchTerm, productName)
+- ActionKeywords.proceedFromCartToCheckout(cartPage)
+- ActionKeywords.completeCheckout(checkoutPage, country)
 
 ### Excel data provider
-The Excel helper reads data from a workbook and returns arrays of objects.
+The Excel helper reads a workbook and returns arrays of objects for test scenarios.
 
-Example pattern:
-- `DataProvider.getProductData()` → reads `Products` sheet
-- `DataProvider.getCheckoutData()` → reads `Checkout` sheet
-- `DataProvider.getNegativeData()` → reads `Negative` sheet
-
-Tests use this data provider with typed row objects and iterate through data sets.
+Typical usage patterns include:
+- DataProvider.getProductData()
+- DataProvider.getCheckoutData()
+- DataProvider.getNegativeData()
 
 ## Writing a new test case
 
 1. Add data to the Excel workbook or create a new sheet.
-2. Add a corresponding method in `src/helpers/data-provider.ts` if needed.
-3. Add or update page objects in `src/pageObjects/` for the new page or UI flow.
-4. Add a keyword method in `src/keywords/action-keywords.ts` for the common flow.
-5. Write the spec in `src/specs/` using data from `DataProvider` and page objects from fixtures.
-6. Use tags for filtering, e.g. `@smoke`, `@functional`, `@regression`, `@e2e`.
+2. Add a corresponding method in src/helpers/data-provider.ts if needed.
+3. Add or update page objects in src/pageObjects/ for the new flow.
+4. Add a keyword method in src/keywords/action-keywords.ts for the shared flow.
+5. Write the spec in src/specs/ using data from DataProvider and page objects from fixtures.
+6. Use tags for filtering, for example @smoke, @functional, @regression, and @e2e.
 7. Add short verification logs for important steps so terminal runs clearly show what passed.
 
 ## Best practices for reuse across projects
@@ -127,43 +125,6 @@ Tests use this data provider with typed row objects and iterate through data set
 - Use fixture composition to provide page objects and shared utilities in tests.
 - Add concise verification logs for critical steps to make terminal execution easier to follow during debugging.
 
-## Example test pattern
+## Repository guidance
 
-```ts
-import { test, expect } from '../fixtures/custom-fixtures';
-import { DataProvider } from '../helpers/data-provider';
-import { ActionKeywords } from '../keywords/action-keywords';
-
-type ProductData = { SearchTerm: string; ProductName: string };
-const productData = DataProvider.getProductData() as ProductData[];
-
-for (const data of productData) {
-  test(`E2E Checkout - ${data.ProductName}`, { tag: '@e2e' }, async ({ homePage, cartPage, checkoutPage, page }) => {
-    await homePage.open();
-    console.log(`Verified: home page opened for ${data.ProductName}`);
-
-    await ActionKeywords.searchAndAddProduct(homePage, data.SearchTerm, data.ProductName);
-    console.log(`Verified: product ${data.ProductName} was added to the cart`);
-
-    await homePage.openCartPreview();
-    await cartPage.proceedToCheckout();
-    await checkoutPage.selectCountry('India');
-    await checkoutPage.acceptTerms();
-    await checkoutPage.clickProceed();
-
-    await expect(page.locator('text=Thank you')).toBeVisible({ timeout: 10000 });
-    console.log(`Verified: checkout completed successfully for ${data.ProductName}`);
-  });
-}
-```
-
-## Adapting to other projects
-
-For a different application, keep the same architecture:
-- Replace `pageObjects` with application-specific page classes.
-- Replace Excel sheet names with the new project's data model.
-- Keep `custom-fixtures.ts` to instantiate the new page objects.
-- Keep `action-keywords.ts` for the new page workflows.
-- Keep `excel-helper.ts` generic so it can read any workbook.
-
-This skill is designed as a template for any Playwright project that uses POM, keyword-driven flows, and Excel-based test data.
+The repository also contains Playwright-focused agent definitions in .github/agents for planning, generating, and debugging tests. Keep those files aligned with any structural changes to the framework.
